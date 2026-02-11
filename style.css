@@ -1,0 +1,832 @@
+body {
+    background-color: #28282B;
+    display: flex;
+    /* justify-content: center; align-items: center; */
+}
+
+aside {
+    height: 100vh;
+    background-color: rgb(28, 27, 27);
+    width: 50px;
+    max-width: 100px;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    transition: width 0.3s ease;
+    color: white;
+    padding: 1rem;
+    box-shadow: 1px 1px 20px rgba(0, 0, 0, 0.75);
+}
+
+aside.show {
+    width: 100px;
+}
+
+aside.show~.main-container {
+    margin-left: 100px;
+}
+
+.hamburger-icon {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 1rem;
+}
+
+.hamburger-icon::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    height: 3px;
+    background-color: white;
+    width: 0;
+    transition: width 0.3s ease;
+}
+
+.hamburger-icon:hover::after {
+    width: 90%;
+}
+
+.rotateburger {
+    height: 30px;
+    transition: rotate 0.3s ease;
+}
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    font-size: 1.2rem;
+    /* scale: 0; */
+    transform: translateX(-120%);
+    transition: transform 0.3s ease;
+}
+
+.keyboard,
+.mouse,
+.monitor {
+    position: relative;
+    cursor: pointer;
+}
+
+.keyboard::after,
+.mouse::after,
+.monitor::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: white;
+    width: 0;
+    transition: width 0.3s ease;
+}
+
+.keyboard:hover::after,
+.mouse:hover::after,
+.monitor:hover::after {
+    width: 100%;
+}
+
+.middlepart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin-top: 30px;
+    font-family: "Bitcount Prop Single", system-ui;
+    letter-spacing: 10px;
+    font-size: 1.5rem;
+    color: rgb(255, 166, 0);
+    max-width: 800px;
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* margin-left: 5rem; */
+    transition: margin 0.3s ease;
+    flex-direction: column;
+}
+
+.big-text {
+    margin-top: 1rem;
+}
+
+.big-text h2 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 5rem;
+    color: white;
+    margin: 2rem;
+}
+
+.big-text p {
+    font-family: "Rubik", sans-serif;
+    font-size: 1.5rem;
+    color: grey;
+    margin: 1rem;
+}
+
+.video-1 {
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 1000px;
+    height: 350px;
+    max-height: 350px;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 2rem auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-1 video {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.product-section {
+    margin: 2rem auto;
+}
+
+.product-section h1 {
+    color: white;
+    font-family: "Orbitron", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+}
+
+#horizontal {
+    width: 98%;
+    background-color: white;
+    height: 3px;
+}
+
+.products-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    width: 100%;
+}
+
+.keyboards,
+.monitors,
+.mouses {
+    background-color: rgb(74, 71, 71);
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.75);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    object-fit: contain;
+}
+
+.keyboards:hover {
+    background-color: rgb(50, 46, 46);
+}
+
+.keyboards:hover .product-name {
+    opacity: 1;
+    transform: translateY(50px);
+}
+
+.mouses:hover .product-name {
+    opacity: 1;
+    transform: translateY(50px);
+}
+
+.monitors:hover .product-name {
+    opacity: 1;
+    transform: translateY(50px);
+}
+
+.keyboards:hover .inspect-container button {
+    padding: 8px 40px;
+    background-color: red;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.mouses:hover {
+    background-color: rgb(50, 46, 46);
+}
+
+.monitors:hover {
+    background-color: rgb(50, 46, 46);
+}
+
+.mouses:hover .inspect-container button {
+    padding: 8px 40px;
+    background-color: red;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.monitors:hover .inspect-container button {
+    padding: 8px 40px;
+    background-color: red;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.keyboards,
+img {
+    max-height: 300px;
+    margin-bottom: 30px;
+}
+
+.mouses img {
+    max-height: 300px;
+}
+
+.monitors img {
+    max-height: 300px;
+}
+
+.image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.product-name {
+    font-family: "Orbitron", sans-serif;
+    color: white;
+    font-size: 1rem;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.inspect-container {
+    font-size: 1rem;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inspect-container button {
+    padding: 8px 40px;
+    background: linear-gradient(to right, #FF8C00, #E53935);
+    cursor: pointer;
+    opacity: 0;
+    border: none;
+    border-radius: 12px;
+    transition: opacity 0.1s ease;
+}
+
+.product-details-container {
+    max-width: 1000px;
+    /* width: 100%; */
+    background-color: rgb(74, 71, 71);
+    margin: 5rem;
+    display: flex;
+    max-height: 500px;
+    display: flex;
+    gap: 30px;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 16px;
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.75);
+}
+
+.flex-horizontal {
+    display: flex;
+    flex-direction: column;
+}
+
+.vertical-line {
+    height: 450px;
+    width: 8px;
+    border-radius: 16px;
+    background-color: rgb(99, 94, 94);
+}
+
+.product-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+}
+
+.details-of-product {
+    color: white;
+    font-family: "Orbitron", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.details-of-product h2 {
+    letter-spacing: 1rem;
+}
+
+.details-of-product p {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.add-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#add-to-cart {
+    padding: 10px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(to right, #FF8C00, #E53935);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+#add-to-cart:hover {
+    opacity: 0.8;
+}
+
+.personal-details-container {
+    max-width: 1000px;
+    background-color: rgb(74, 71, 71);
+    max-height: 500px;
+    /* width: 80%; */
+    height: 500px;
+    margin: 1rem;
+    border-radius: 16px;
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.75);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    flex-direction: column;
+}
+
+.detail-list {
+    display: flex;
+    gap: 30px;
+    margin: auto;
+}
+
+.personal-info {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    font-family: "Rubik", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* max-width: 300px; */
+    max-width: 400px;
+    width: 400px;
+    margin-left: 30px;
+}
+
+#name,
+#email,
+#cnic {
+    width: 100%;
+    height: 50px;
+    border: none;
+    outline: none;
+    background-color: #28282B;
+    color: white;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.video2-container {
+    width: 400px;
+    height: 400px;
+    max-width: 400px;
+    max-height: 400px;
+    display: flex;
+}
+
+.video2-container video {
+    max-height: 400px;
+    max-width: 500px;
+    object-fit: cover;
+}
+
+.product-checklist {
+    background: linear-gradient(#3c3b3f, #1f1e18);
+    max-height: 300px;
+    max-width: 400px;
+    height: 300px;
+    width: 400px;
+    margin-right: 30px;
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+    scrollbar-color: #3c3b3f, #1f1e18;
+    scrollbar-width: thin;
+    padding: 1rem;
+}
+
+.product {
+    background: linear-gradient(to right, #FF8C00, #E53935);
+    width: 100%;
+    height: 50px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5rem;
+    border-radius: 4px;
+    padding: 8px;
+    font-family: "Orbitron", sans-serif;
+}
+
+.product button {
+    padding: 4px;
+    border: none;
+    color: white;
+    background-color: #6d1210;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-radius 1s ease;
+    font-weight: bold;
+    padding: 8px;
+}
+
+.product button:hover {
+    background-color: rgb(211, 2, 2);
+    border-radius: 16px;
+}
+
+#confirm-order {
+    padding: 10px 40px;
+    background: linear-gradient(to right, #FF8C00, #E53935);
+    color: white;
+    border: none;
+    font-size: 1rem;
+    font-family: "Orbitron", sans-serif;
+    cursor: pointer;
+    transition: opacity 1s ease;
+}
+
+#confirm-order:hover {
+    background: linear-gradient(to right, rgb(210, 5, 5), orange);
+    opacity: 0.9;
+}
+
+.about-section {
+    font-family: "Orbitron", sans-serif;
+    color: white;
+    font-size: 1.5rem;
+    margin: 1rem;
+}
+
+.about-us {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem;
+}
+
+.about-section p {
+    color: whitesmoke;
+    font-family: "Rubik", sans-serif;
+}
+
+.paragraph-container {
+    max-width: 890px;
+    width: 890px;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin: 1rem;
+    width: 1000px;
+    max-width: 1000px;
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.75);
+}
+
+.contact-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-left: 25px;
+    letter-spacing: 5px;
+}
+
+@media (max-width: 2560px) {
+    .main-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        margin: auto;
+    }
+}
+
+@media (max-width: 1440px) {
+    .main-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        margin: auto;
+    }
+
+    .paragraph-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .big-text {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .big-text h2 {
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 1024px) {
+
+    aside {
+        width: 20px;
+    }
+
+    /* Products grid: switch from 3 columns to 2 on tablets */
+    .products-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Product details: stack vertically instead of side-by-side */
+    .product-details-container {
+        flex-direction: column;
+        max-height: none;
+        gap: 20px;
+    }
+
+    /* Contact container: allow wrapping */
+    .contact-container {
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .big-text {
+        width: 800px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .big-text p {
+        font-size: 14px;
+    }
+
+    .big-text h2 {
+        font-size: 40px;
+    }
+
+    .middlepart {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .big-text {
+        text-align: center;
+    }
+
+    .big-text h2 {
+        font-size: 30px;
+    }
+
+    .big-text p {
+        font-size: 14px;
+    }
+
+    /* Products grid: 1 column on small phones */
+    .products-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Product details: full width on phones */
+    .product-details-container {
+        margin: 2rem 1rem;
+    }
+
+    /* Personal details: stack elements */
+    .personal-details-container {
+        height: auto;
+        max-height: none;
+        flex-direction: column;
+        gap: 20px;
+        margin: 1rem;
+    }
+
+    /* Paragraph & contact: allow shrink to fit */
+    .paragraph-container,
+    .contact-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Video containers: make them responsive */
+    .video-1,
+    .video2-container {
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+    }
+
+    /* Fonts scale down slightly on small screens */
+    .flex-horizontal {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .vertical-line {
+        display: flex;
+    }
+
+    .keyboards .product-name,
+    .mouses .product-name,
+    .monitors .product-name {
+        opacity: 1;
+        transform: translateY(50px);
+    }
+
+    .keyboards .inspect-container button,
+    .mouses .inspect-container button,
+    .monitors .inspect-container button {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .details-of-product h2 {
+        font-size: 30px;
+    }
+
+    .details-of-product p {
+        font-size: 30px;
+    }
+
+    #add-to-cart {
+        font-size: 20px;
+    }
+
+    .big-text h2 {
+        font-size: 5rem;
+    }
+
+    .big-text p {
+        font-size: 3rem;
+    }
+
+    /* Ultra small devices: reduce padding and gaps */
+    aside {
+        width: 40px;
+    }
+
+    aside.show {
+        width: 80px;
+    }
+
+    .product-name {
+        font-size: 0.8rem;
+    }
+
+    #add-to-cart,
+    #confirm-order {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+
+    .product button {
+        font-size: 0.8rem;
+        padding: 4px 6px;
+    }
+}
+
+/* ====================================================== Make .flex-horizontal COLUMN on desktop, ROW on smaller Also turn .vertical-line into a horizontal rule on small screens ====================================================== */
+/* Default (desktop / laptop) - keep it as column */
+.flex-horizontal {
+    display: flex;
+    flex-direction: column;
+    /* vertical stacking on desktop */
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    /* keep children from stretching full width by default */
+}
+
+.flex-horizontal>* {
+    flex: 0 1 auto;
+}
+
+/* Tablet + mobile: make it horizontal (row) */
+@media (max-width: 1024px) {
+    .flex-horizontal {
+        flex-direction: row;
+        /* side-by-side on tablets and below */
+        flex-wrap: nowrap;
+        /* keep items in single row (change to wrap if needed) */
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* keep children sized reasonably (adjust percentages if you have more/less items) */
+    .flex-horizontal>* {
+        flex: 0 1 auto;
+        max-width: calc(50% - 0.5rem);
+        /* two items side-by-side comfortably */
+    }
+
+    /* convert tall vertical divider to a horizontal rule */
+    .vertical-line {
+        width: 100%;
+        /* full-width horizontal bar */
+        height: 8px;
+        /* thickness of horizontal bar */
+        border-radius: 8px;
+        background-color: rgb(99, 94, 94);
+        /* keep same color */
+        margin: 0.25rem 0;
+        /* small vertical spacing */
+    }
+
+   .product-checklist{
+    margin: 20px;
+   }
+}
+
+/* Very small phones: allow wrap if the items get too cramped */
+@media (max-width: 480px) {
+    .flex-horizontal {
+        flex-wrap: wrap;
+        /* allow items to stack if they don't fit in one row */
+        gap: 0.5rem;
+    }
+
+    /* make children full width if they wrap */
+    .flex-horizontal>* {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .vertical-line {
+        height: 8px;
+        width: 100%;
+    }
+
+    .main-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
